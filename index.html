@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Pińczów Roleplay | Oficjalna Strona</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+    --blue:#0059b3;
+    --red:#c1121f;
+    --white:#ffffff;
+    --bg:#f4f6f8;
+}
+
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:linear-gradient(270deg,var(--white),#e6f0ff,#ffe5e5);
+    background-size:600% 600%;
+    animation:bg 15s ease infinite;
+}
+
+@keyframes bg{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+.app{
+    display:flex;
+    min-height:100vh;
+}
+
+.sidebar{
+    width:260px;
+    background:linear-gradient(to bottom,var(--blue),var(--red));
+    color:white;
+    padding:20px;
+}
+
+.sidebar h1{
+    font-size:26px;
+    margin-bottom:20px;
+}
+
+.logo{
+    width:100%;
+    height:120px;
+    border:2px dashed rgba(255,255,255,.6);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:20px;
+}
+
+.sidebar button{
+    width:100%;
+    margin:8px 0;
+    padding:12px;
+    background:rgba(255,255,255,.15);
+    border:none;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    border-radius:8px;
+}
+
+.sidebar button:hover{
+    background:rgba(255,255,255,.3);
+}
+
+.content{
+    flex:1;
+    padding:40px;
+}
+
+.page{
+    display:none;
+    animation:fade .4s ease;
+}
+
+.page.active{
+    display:block;
+}
+
+@keyframes fade{
+    from{opacity:0;transform:translateY(10px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+h2{
+    color:var(--red);
+    border-bottom:3px solid var(--blue);
+    padding-bottom:6px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    margin:15px 0;
+    box-shadow:0 10px 20px rgba(0,0,0,.1);
+}
+
+a{
+    color:var(--blue);
+    font-weight:bold;
+}
+
+.gallery img{
+    width:200px;
+    border-radius:10px;
+    margin:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<div class="sidebar">
+    <h1>Pińczów RP</h1>
+
+    <div class="logo">LOGO</div>
+
+    <button onclick="showPage('podania')">📄 Podania</button>
+    <button onclick="showPage('roblox')">🎮 Roblox</button>
+    <button onclick="showPage('tiktok')">🎵 Tiktoki</button>
+    <button onclick="showPage('wazne')">⚠️ Ważne</button>
+    <button onclick="showPage('zarzad')">👑 Zarząd</button>
+    <button onclick="showPage('zdjecia')">📸 Zdjęcia</button>
+</div>
+
+<div class="content">
+
+<div id="podania" class="page active">
+<h2>📄 Podania</h2>
+<div class="card"><a href="https://discord.gg/pcUvwcuHyu" target="_blank">🚒 PSP Pińczów</a></div>
+<div class="card"><a href="https://discord.gg/bp4ZgnsGxe" target="_blank">🚒 KSRG OSP Chruścicice</a></div>
+<div class="card"><a href="https://discord.gg/yuN6HU3bud" target="_blank">🚓 Policja Pińczów</a></div>
+<div class="card"><a href="https://discord.gg/aHDpeBmu2A" target="_blank">🚑 PRM Pińczów</a></div>
+<div class="card"><a href="https://discord.gg/WBmuXhjb7u" target="_blank">🚗 Pomoc Drogowa</a></div>
+</div>
+
+<div id="roblox" class="page">
+<h2>🎮 Roblox</h2>
+<div class="card">
+<p>Dołącz do oficjalnej gry Pińczów Roleplay.</p>
+<button onclick="alert('Tutaj wklej link do gry Roblox')">Przejdź do gry</button>
+</div>
+</div>
+
+<div id="tiktok" class="page">
+<h2>🎵 Tiktoki</h2>
+<div class="card">
+<input style="width:100%;padding:10px" placeholder="Wklej link do TikToka / YouTube">
+</div>
+</div>
+
+<div id="wazne" class="page">
+<h2>⚠️ Ważne Informacje</h2>
+<div class="card">📢 Eventy RP</div>
+<div class="card">📜 Regulamin</div>
+<div class="card">🛠️ Aktualizacje</div>
+</div>
+
+<div id="zarzad" class="page">
+<h2>👑 Zarząd Pińczów</h2>
+<div class="card">👑 Owner: Dwsqqq_66</div>
+<div class="card">🛡️ Owner: tobiPro</div>
+<div class="card">🧰 VOwner: BoberToJaCzyli</div>
+</div>
+
+<div id="zdjecia" class="page">
+<h2>📸 Zdjęcia z Gry</h2>
+<input type="file" accept="image/*" onchange="addPhoto(event)">
+<div class="gallery" id="gallery"></div>
+</div>
+
+</div>
+</div>
+
+<script>
+function showPage(id){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+function addPhoto(e){
+    const img=document.createElement("img");
+    img.src=URL.createObjectURL(e.target.files[0]);
+    document.getElementById("gallery").appendChild(img);
+}
+</script>
+
+</body>
+</html>
